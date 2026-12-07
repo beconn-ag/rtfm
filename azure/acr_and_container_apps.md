@@ -37,3 +37,23 @@ az acr import --name beconncr \
   --source beconncr-edgwfcbcbberhjgc.azurecr.io/pii-service:0.2.0 \
   --image pii-service:latest --force
 ```
+
+## Delete Old Container Images
+
+>*Remove dry-run to actually delete*
+
+```bash
+ACR_NAME="abc"
+REPO="repo-name"
+KEEP=5
+
+
+az acr run \
+    --registry $ACR_NAME \
+    --cmd "acr purge \
+        --filter '$REPO:.*' \
+        --ago 30d \
+        --keep 5 \
+        --dry-run" \
+    /dev/null
+```
