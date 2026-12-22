@@ -14,6 +14,7 @@ uv --version
 Create a local virtual environment in the project root named .venv:
 ```bash
 uv venv
+uv venv --python 3.14
 # Activate it:
 source .venv/bin/activate
 ```

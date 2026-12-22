@@ -110,6 +110,20 @@ git remote set-url origin git@github-work.com:work-user/repo.git
 # or edit .git/config directly
 ```
 
+## Set Git User
+
+```bash
+# current user
+git config user.email
+git log -1 --format='%an <%ae>'
+
+# set user anonymous github email
+git config --local user.email "12345678+username@users.noreply.github.com"
+
+# correct already committed user
+git commit --amend --reset-author --no-edit
+```
+
 ## set new token
 ```bash
 git remote set-url origin https://git-kraaft:[TOKEN]@github.com/git-kraaft/Express_Crash_Course.git
@@ -133,7 +147,10 @@ command line tool gh --> brew install gh
 gh auth status
 gh auth login --> then choose token
 
-.gitignore
--------------------------------------------
+## .gitignore
+
 https://linuxize.com/post/gitignore-ignoring-files-in-git/
 --> ignore a folder some where down the folder structure: shop/
+
+Exclude files that you don't want to mention in .gitignore:
+write to `.git/info/exclude`
